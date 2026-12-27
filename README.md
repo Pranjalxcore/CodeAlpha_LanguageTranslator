@@ -1,14 +1,14 @@
 # Language Translator
-A web app that translates text between languages with the MyMemory Translation API. Built for the CodeAlpha Artificial Intelligence Internship.
+A web app that translates text between languages with Gemini API. Built for the CodeAlpha Artificial Intelligence Internship.
 
 ## Features
-- 23 languages, with source language detection
+- 23 languages, with automatic source detection
 - Swap, Copy, Clear and Listen (text-to-speech) buttons
 - Loading indicator and clear error messages
 - Side-by-side layout that stacks on phones
 
 ## Technologies
-Python, Streamlit, MyMemory Translation API, requests, gTTS
+Python, Streamlit, Gemini API, requests, gTTS
 
 ## Structure
     CodeAlpha_LanguageTranslator/
@@ -27,7 +27,13 @@ Install Python 3.10 or newer, open a terminal in the project folder, then:
     pip install -r requirements.txt
 
 ## API
-No key, card or sign-up is needed. Anonymous use is limited to about 5,000 characters a day and 500 bytes per request (longer text is split automatically). Do not enter private information.
+Uses the Gemini API (free tier). Create a key at aistudio.google.com. Never commit the key.
+
+Windows PowerShell, before running:
+
+    $env:GEMINI_API_KEY="your_key"
+
+On Streamlit Cloud, add `GEMINI_API_KEY = "your_key"` under Settings > Secrets.
 
 ## Run
     streamlit run app.py
@@ -41,7 +47,7 @@ Source: English. Target: Hindi. Input: `Good morning`. Click Translate to see th
 |---|---|
 | Translate with empty input | "Enter some text" error |
 | Translate English to French | French text |
-| Use Detect language | Detected language shown |
+| Use Detect language | Translation appears |
 | Choose the same language twice | "Choose two different languages" |
 | Copy, then paste elsewhere | Same text |
 | Click Listen | Audio player appears |

@@ -1,5 +1,6 @@
 """Streamlit interface for the Language Translator."""
 import io
+import os
 import json
 
 import streamlit as st
@@ -8,6 +9,11 @@ from gtts import gTTS
 from translator import LANGUAGES, MAX_CHARS, TranslationError, translate_text
 
 AUTO = "Detect language"
+
+try:  # On Streamlit Cloud the key comes from the app's Secrets box.
+    os.environ.setdefault("GEMINI_API_KEY", st.secrets["GEMINI_API_KEY"])
+except Exception:  # No secrets file: the terminal's environment variable is used.
+    pass
 
 st.set_page_config(page_title="Language Translator", page_icon="🌐", layout="wide")
 
@@ -70,7 +76,7 @@ html, body, h1, p, textarea, button {font-family: 'Plus Jakarta Sans', sans-seri
 .hero p {color: #cdd6ea; margin: .4rem 0 0;}
 .hero .hello {color: #ffb703; font-size: 1.15rem; font-weight: 600; word-spacing: .9rem; margin-top: 1.2rem;}
 textarea {font-size: 1.15rem !important; line-height: 1.7 !important;}
-textarea:disabled {-webkit-text-fill-color: #inherit !important;}
+textarea:disabled {-webkit-text-fill-color: inherit !important;}
 textarea:disabled::placeholder {-webkit-text-fill-color: #8a93a8 !important;}
 .stButton button, .stDownloadButton button {border-radius: 10px; font-weight: 600; min-height: 2.8rem;}
 </style>
@@ -151,5 +157,5 @@ if st.session_state.history:
             st.text(f"{original}\n{result}")
 
 st.divider()
-st.caption("Built by Pranjal Srivastava with Python, Streamlit and the MyMemory API "
+st.caption("Built by Pranjal Srivastava with Python, Streamlit and the Gemini API "
            "for the CodeAlpha AI Internship.")
